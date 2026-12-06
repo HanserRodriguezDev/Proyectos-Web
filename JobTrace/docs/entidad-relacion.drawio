@@ -11,13 +11,13 @@
           <mxGeometry height="88" width="160" y="26" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-5" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=14;fillColor=#e1d5e7;strokeColor=#9673a6;" value="CANDIDATURA" vertex="1">
-          <mxGeometry height="210" width="160" x="530" y="160" as="geometry" />
+          <mxGeometry height="210" width="160" x="296" y="308" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-6" parent="UhOnRtpLt4o9hJ1lHzWE-5" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;u&gt;codCandidatura&lt;/u&gt;&lt;/div&gt;&lt;div&gt;titulo&lt;/div&gt;&lt;div&gt;fechaAplicacion&lt;/div&gt;&lt;div&gt;estadoCandidatura&lt;/div&gt;&lt;div&gt;estadoOferta&lt;/div&gt;&lt;div&gt;enlace&lt;/div&gt;&lt;div&gt;notas&lt;/div&gt;&lt;div&gt;fechaEntrevista&lt;/div&gt;&lt;div&gt;horaEntrevista&lt;/div&gt;&lt;div&gt;portalEmpleo&lt;/div&gt;&lt;div&gt;ubicacion&lt;/div&gt;&lt;div&gt;modalidad&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="184" width="160" y="26" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-9" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;align=center;fontSize=14;fillColor=#e1d5e7;strokeColor=#9673a6;" value="EMPRESA" vertex="1">
-          <mxGeometry height="114" width="160" x="295" y="452" as="geometry" />
+          <mxGeometry height="114" width="160" x="531" y="161" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-10" parent="UhOnRtpLt4o9hJ1lHzWE-9" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;u&gt;codEmpresa&lt;/u&gt;&lt;/div&gt;&lt;div&gt;nombre&lt;/div&gt;&lt;div&gt;sector&lt;/div&gt;&lt;div&gt;enlace&lt;/div&gt;" vertex="1">
           <mxGeometry height="88" width="160" y="26" as="geometry" />
@@ -32,13 +32,13 @@
           <mxGeometry height="10" width="95" x="435" y="213" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-24" parent="1" style="line;strokeWidth=1;rotatable=0;dashed=0;labelPosition=right;align=left;verticalAlign=middle;spacingTop=0;spacingLeft=6;points=[];portConstraint=eastwest;labelPerimeter=1;direction=south;" value="" vertex="1">
-          <mxGeometry height="95" width="10" x="605" y="370" as="geometry" />
+          <mxGeometry height="95" width="10" x="606" y="274" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-25" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;fillColor=#f8cecc;strokeColor=#b85450;" value="Pertenece" vertex="1">
-          <mxGeometry height="88" width="120" x="550" y="465" as="geometry" />
+          <mxGeometry height="88" width="120" x="550" y="369" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-26" parent="1" style="line;strokeWidth=1;rotatable=0;dashed=0;labelPosition=right;align=left;verticalAlign=middle;spacingTop=0;spacingLeft=6;points=[];portConstraint=eastwest;labelPerimeter=1;" value="" vertex="1">
-          <mxGeometry height="10" width="95" x="455" y="504" as="geometry" />
+          <mxGeometry height="10" width="95" x="455.5" y="408" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-27" parent="1" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" value="(1,1)" vertex="1">
           <mxGeometry height="30" width="40" x="247" y="183" as="geometry" />
@@ -47,10 +47,10 @@
           <mxGeometry height="30" width="40" x="463" y="183" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-29" parent="1" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" value="(1,N)" vertex="1">
-          <mxGeometry height="30" width="40" x="615" y="403" as="geometry" />
+          <mxGeometry height="30" width="40" x="483" y="378" as="geometry" />
         </mxCell>
         <mxCell id="UhOnRtpLt4o9hJ1lHzWE-30" parent="1" style="text;strokeColor=none;fillColor=none;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" value="(1,1)" vertex="1">
-          <mxGeometry height="30" width="40" x="483" y="474" as="geometry" />
+          <mxGeometry height="30" width="40" x="616" y="307" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

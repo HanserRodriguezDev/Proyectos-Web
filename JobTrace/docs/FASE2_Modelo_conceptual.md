@@ -1,106 +1,186 @@
-# JobTrace · Fase 2 — Diseño del modelo conceptual
+# \# JobTrace — Fase 2: Modelo conceptual
 
-**Fecha** 05/12/2026
+# 
 
-## 1. ENTIDADES Y ATRIBUTOS
+# \## 1. Objetivo
 
+# 
 
-### USUARIO
+# Diseñar el modelo conceptual de la base de datos de JobTrace, identificando las entidades, sus atributos, relaciones, cardinalidades y reglas de negocio.
 
-- codUsuario (Identificador)
-- nombre
-- correo
-- contraseña
-- fechaRegistro
+# 
 
-### EMPRESA
+# \## 2. Entidades y atributos
 
-- codEmpresa (Identificador)
-- nombre
-- sector
-- enlace
+# 
 
-### CANDIDATURA
+# \### USUARIO
 
-- codCandidatura (Identificador)
-- titulo
-- fechaAplicacion
-- estadoCandidatura
-- estadoOferta
-- enlace
-- notas
-- fechaEntrevista
-- horaEntrevista
-- portalEmpleo
-- ubicacion
-- modalidad
+# 
 
-## 2. RELACIONES Y CARDINALIDADES
+# Representa a cada usuario registrado en la aplicación.
 
+# 
 
-```text
-USUARIO -- (1,1) -- Registra -- (0,N) -- CANDIDATURA
-CANDIDATURA -- (1,N) -- Pertenece -- (1,1) -- EMPRESA
-```
+# | Atributo | Descripción |
 
-No existe relación directa entre USUARIO y EMPRESA.
+# |---|---|
 
-## 3. OBLIGATORIEDAD
+# | codUsuario | Identificador único del usuario. |
 
+# | nombre | Nombre del usuario. |
 
-### USUARIO
+# | correo | Correo electrónico del usuario. |
 
-Todos los atributos son obligatorios.
+# | contraseña | Credencial de acceso del usuario. |
 
-### EMPRESA
+# | fechaRegistro | Fecha de registro en la aplicación. |
 
-Obligatorios: codEmpresa, nombre.
-Opcionales: sector, enlace.
+# 
 
-### CANDIDATURA
+# \### EMPRESA
 
-Obligatorios: codCandidatura, titulo, fechaAplicacion, estadoCandidatura, estadoOferta.
-Opcionales: enlace, notas, fechaEntrevista, horaEntrevista, portalEmpleo, ubicacion, modalidad.
+# 
 
-## 4. REGLAS DE NEGOCIO
+# Representa a cada empresa registrada dentro del catálogo individual de un usuario.
 
+# 
 
-- El correo electrónico del usuario debe ser único.
-- La fecha de registro se genera automáticamente.
-- Cada candidatura pertenece a un único usuario y a una única empresa.
-- Un usuario puede existir sin candidaturas.
-- Una empresa debe tener al menos una candidatura asociada.
-- Los catálogos de empresas son individuales.
-- No se pueden compartir registros de empresas entre usuarios.
-- Al eliminar la última candidatura de una empresa, se elimina también su registro.
-- Cada candidatura puede tener una única entrevista registrada simultáneamente.
-- La entrevista puede actualizarse y conservarse su información anterior en las notas, previa confirmación del usuario.
-- Las contraseñas se almacenarán mediante hash seguro.
+# | Atributo | Descripción |
 
-## 5. ESTADOS
+# |---|---|
 
+# | codEmpresa | Identificador único de la empresa. |
 
-### Estado de candidatura
+# | nombre | Nombre de la empresa. |
 
-- En proceso.
-- Entrevista.
-- Descartada.
-- Contratado.
+# | sector | Sector profesional de la empresa. |
 
-### Estado de oferta
+# | enlace | Enlace a la página web de la empresa. |
 
-- Activa.
-- Retirada.
+# 
 
-## 6. RESULTADO
+# \### CANDIDATURA
 
+# 
 
-Modelo conceptual compuesto por 3 entidades, 21 atributos, 3 identificadores y 2 relaciones.
+# Representa cada candidatura laboral registrada en la aplicación.
 
-Diagrama entidad-relación elaborado con Draw.io.
+# 
 
-![Diagrama entidad-relación de JobTrace](./entidad-relacion.jpg)
+# | Atributo | Descripción |
 
-Las restricciones relativas al aislamiento de los catálogos y a la existencia de empresas con al menos una candidatura deberán garantizarse durante la implementación.
+# |---|---|
 
-Estado de la fase: COMPLETADA.
+# | codCandidatura | Identificador único de la candidatura. |
+
+# | titulo | Título del puesto de trabajo. |
+
+# | fechaAplicacion | Fecha de presentación de la candidatura. |
+
+# | estadoCandidatura | Estado del proceso de selección. |
+
+# | estadoOferta | Estado de disponibilidad de la oferta. |
+
+# | enlace | Enlace al anuncio de empleo. |
+
+# | notas | Anotaciones personales del usuario. |
+
+# | fechaEntrevista | Fecha de la entrevista. |
+
+# | horaEntrevista | Hora de la entrevista. |
+
+# | portalEmpleo | Portal donde se publicó la oferta. |
+
+# | ubicacion | Ubicación del puesto de trabajo. |
+
+# | modalidad | Modalidad de trabajo. |
+
+# 
+
+# \## 3. Relaciones y cardinalidades
+
+# 
+
+# \### USUARIO — Registra — EMPRESA
+
+# 
+
+# \- Un usuario puede registrar cero o muchas empresas (0,N).
+
+# \- Una empresa pertenece a un único usuario (1,1).
+
+# 
+
+# \### CANDIDATURA — Pertenece — EMPRESA
+
+# 
+
+# \- Una candidatura pertenece a una única empresa (1,1).
+
+# \- Una empresa debe tener una o muchas candidaturas (1,N).
+
+# 
+
+# \## 4. Reglas de negocio
+
+# 
+
+# \- Cada usuario dispone de un catálogo individual de empresas.
+
+# \- Una empresa no puede existir sin al menos una candidatura asociada.
+
+# \- Las empresas se registran desde el formulario de creación de candidaturas.
+
+# \- Si una empresa ya existe en el catálogo del usuario, se reutiliza su registro.
+
+# \- Diferentes usuarios pueden registrar una misma empresa de forma independiente.
+
+# \- Las candidaturas son privadas y únicamente accesibles por su propietario.
+
+# \- La eliminación de una empresa implica la eliminación de todas sus candidaturas.
+
+# \- La eliminación de la última candidatura de una empresa implica la eliminación de dicha empresa.
+
+# \- La eliminación de un usuario implica la eliminación de sus empresas y candidaturas.
+
+# 
+
+# \## 5. Diagrama entidad-relación
+
+# 
+
+# !\[Diagrama entidad-relación de JobTrace](entidad-relacion.jpg)
+
+# 
+
+# \## 6. Revisión del modelo conceptual
+
+# 
+
+# Durante la fase de diseño lógico y normalización se identificó una dependencia transitiva entre los identificadores de candidatura, empresa y usuario.
+
+# 
+
+# Para eliminar esta dependencia y garantizar el cumplimiento de la tercera forma normal (3FN), se modificó la relación directa entre USUARIO y CANDIDATURA, estableciendo en su lugar una relación entre USUARIO y EMPRESA.
+
+# 
+
+# Esta modificación conserva las reglas de negocio originales, elimina redundancias y simplifica las restricciones de integridad.
+
+# 
+
+# \## 7. Resumen
+
+# 
+
+# \- Entidades: 3.
+
+# \- Atributos: 21.
+
+# \- Relaciones: 2.
+
+# 
+
+# Estado: completado y revisado.
+
