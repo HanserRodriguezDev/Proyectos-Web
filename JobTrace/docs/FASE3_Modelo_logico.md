@@ -38,6 +38,18 @@ del registro de empresa.
 
 Cada usuario dispone de su propio catálogo de empresas.
 
+La combinación de los atributos codUsuario y nombre
+deberá ser única mediante una restricción UNIQUE
+compuesta:
+
+    CONSTRAINT uq_empresa_usuario_nombre
+    UNIQUE (codUsuario, nombre)
+
+Esta restricción impide registrar empresas con el mismo
+nombre dentro del catálogo de un mismo usuario,
+permitiendo que diferentes usuarios registren
+una misma empresa de forma independiente.
+
 ### CANDIDATURA
 
 | Atributo | Tipo de dato | Restricciones |
@@ -113,13 +125,29 @@ Cada empresa pertenece exclusivamente a un usuario.
 Diferentes usuarios pueden registrar una misma empresa
 sin compartir sus registros ni sus candidaturas.
 
+Un mismo usuario no podrá registrar dos empresas
+con el mismo nombre dentro de su catálogo.
+
+Esta regla se garantiza mediante una restricción
+UNIQUE compuesta sobre los atributos codUsuario y nombre.
+
 La propiedad de una candidatura se obtiene mediante
 la relación entre CANDIDATURA, EMPRESA y USUARIO.
+
+La configuración de cotejamiento utf8mb4_0900_ai_ci
+utilizada en MySQL permite identificar como duplicados
+los nombres que únicamente difieran en mayúsculas,
+minúsculas o acentos.
 
 ### 5.3. Creación de empresas
 
 Una empresa no puede existir sin al menos una
 candidatura asociada.
+
+Esta regla de negocio se garantizará mediante
+la lógica transaccional de la aplicación, ya que
+el esquema de la base de datos no impide por sí
+solo la existencia de empresas sin candidaturas.
 
 Cuando se registre una candidatura correspondiente
 a una empresa nueva, ambas inserciones deberán
@@ -131,6 +159,10 @@ realizarse dentro de una misma transacción.
 
 Si la empresa ya existe en el catálogo del usuario,
 se reutilizará su registro.
+
+La restricción UNIQUE compuesta sobre los atributos
+codUsuario y nombre impedirá la creación de registros
+duplicados dentro del mismo catálogo.
 
 ### 5.4. Eliminación de candidaturas
 
@@ -209,11 +241,25 @@ y no sustituye a los atributos estructurados.
 El modelo cumple la segunda forma normal porque:
 
 - Cumple la primera forma normal.
-- Todas las claves candidatas identificadas son simples.
-- No existen dependencias funcionales parciales.
+- Todos los atributos no pertenecientes a claves
+  candidatas dependen de la totalidad de cada
+  clave candidata.
+- No existen dependencias funcionales parciales
+  identificadas.
 
-La presencia de claves foráneas no implica la
-existencia de una clave primaria compuesta.
+Las tablas disponen de claves primarias simples.
+
+La tabla EMPRESA dispone adicionalmente de una
+clave candidata compuesta por los atributos
+codUsuario y nombre.
+
+Los atributos sector y enlace dependen del registro
+de empresa identificado por la combinación completa
+de ambos atributos, y no de uno de ellos por separado.
+
+Por tanto, la incorporación de esta restricción
+no compromete el cumplimiento de la segunda
+forma normal.
 
 ### 6.3. Tercera forma normal (3FN)
 
@@ -245,6 +291,7 @@ el modelo resultante cumple la tercera forma normal.
 
 PK: clave primaria.
 FK: clave foránea.
+UQ: restricción de unicidad.
 
     USUARIO (
         codUsuario [PK],
@@ -259,7 +306,8 @@ FK: clave foránea.
         codUsuario [FK],
         nombre,
         sector,
-        enlace
+        enlace,
+	UQ (codUsuario, nombre)
     )
 
     CANDIDATURA (
@@ -286,29 +334,40 @@ FK: clave foránea.
 | Columnas | 23 |
 | Claves primarias | 3 |
 | Claves foráneas | 2 |
+| Restricciones UNIQUE simples |1|
+| Restricciones UNIQUE compuestas |1|
 | Relaciones | 2 |
 | Atributos ENUM | 3 |
 | Forma normal alcanzada | 3FN |
 
 ## 9. Consideraciones pendientes de implementación
 
-- Definir el criterio de identificación de empresas
-  duplicadas dentro de un mismo catálogo.
-- Implementar las transacciones y los mecanismos
-  de control de concurrencia.
+- Definir criterios adicionales de identificación
+  de empresas con variantes en sus nombres comerciales.
+- Implementar en la aplicación la reutilización
+  de empresas existentes dentro del catálogo del usuario.
+- Integrar las transacciones en la lógica del servidor.
+- Implementar mecanismos de control de concurrencia.
 - Validar los campos de texto obligatorios para
   impedir valores vacíos.
 - Validar las horas de entrevista dentro del rango
   correspondiente a una hora del día.
 - Garantizar la integridad al modificar la empresa
   asociada a una candidatura.
-- Implementar y comprobar las restricciones mediante
-  pruebas sobre la base de datos.
 - Implementar la autenticación y autorización.
 
 ## 10. Estado de la fase
 
 Diseño lógico completado y normalizado hasta 3FN.
 
-Pendiente de implementación física y validación
-mediante pruebas en MySQL.
+Modelo implementado físicamente en MySQL y validado
+mediante pruebas de integridad, transacciones,
+eliminaciones en cascada y consultas multiusuario.
+
+Durante la implementación física se incorporó
+una restricción UNIQUE compuesta para impedir
+la duplicación de empresas dentro del catálogo
+de un mismo usuario.
+
+Las pruebas y los detalles de la implementación
+física se documentarán en la Fase 4.
