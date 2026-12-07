@@ -13,7 +13,8 @@ CREATE TABLE empresa (
     nombre VARCHAR(150) NOT NULL,
     sector VARCHAR(100) NULL,
     enlace VARCHAR(2048) NULL,
-    FOREIGN KEY (codUsuario) REFERENCES usuario(codUsuario) ON DELETE CASCADE
+    FOREIGN KEY (codUsuario) REFERENCES usuario(codUsuario) ON DELETE CASCADE,
+    CONSTRAINT uq_empresa_usuario_nombre UNIQUE (codUsuario, nombre)
 );
 CREATE TABLE candidatura (
 	codCandidatura INT PRIMARY KEY AUTO_INCREMENT,
@@ -32,5 +33,7 @@ CREATE TABLE candidatura (
     FOREIGN KEY (codEmpresa) REFERENCES empresa(codEmpresa) ON DELETE CASCADE,
     CHECK (horaEntrevista IS NULL OR fechaEntrevista IS NOT NULL)
 );
+
+
 
     
