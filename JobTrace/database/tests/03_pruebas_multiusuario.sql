@@ -49,7 +49,8 @@ WHERE e.codUsuario = 3;
     entre los usuarios.
 */
 
-/* Ultima prueba multiusuario:
+/*
+	Ultima prueba multiusuario:
 	Eliminacion de cuentas.
 */
 START TRANSACTION;
